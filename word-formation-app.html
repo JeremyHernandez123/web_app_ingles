@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Formation Practice</title>
+<link rel="stylesheet" href="word-formation-app.css">
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">Word Formation Practice</div>
+    <nav aria-label="Main menu">
+      <button type="button" data-view="home">Home</button>
+      <button type="button" data-view="learn">Learn</button>
+      <button type="button" data-view="practice">Practice</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="card">
+      <h1>Make new words from old words</h1>
+      <p>In English, we can add a small part to the start or the end of a word. This makes a new word. Sometimes it changes the meaning. Sometimes it changes the word type.</p>
+      <div class="sample" aria-label="Example: happy plus ness makes happiness">
+        <span class="piece">happy</span><span class="op">+</span><span class="affix">-ness</span><span class="op">=</span><span class="result">happiness</span>
+      </div>
+      <p class="small">The base word is <b>happy</b>. The ending is <b>-ness</b>. The new word is a noun.</p>
+      <div class="row">
+        <button type="button" class="btn" id="startBtn">Start practice</button>
+        <button type="button" class="btn second" data-view="learn">Learn the rules first</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>How it works</h2>
+      <p>1. Read the sentence and look at the base word.</p>
+      <p>2. Choose the correct word for the gap.</p>
+      <p>3. Read the feedback. It tells you the word type and how the word is made.</p>
+      <p>4. At the end, you see your score. You can restart at any time.</p>
+      <p>There are 16 questions. You practise nouns, verbs, adjectives and adverbs.</p>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" hidden>
+    <div class="card">
+      <h2>Four word types</h2>
+      <div class="types">
+        <div><b>Noun</b>A person, thing or idea. Example: <i>teacher, happiness</i></div>
+        <div><b>Verb</b>An action. Example: <i>write, shorten</i></div>
+        <div><b>Adjective</b>It describes a noun. Example: <i>careful, impossible</i></div>
+        <div><b>Adverb</b>It describes a verb. Example: <i>quickly, easily</i></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Prefixes (at the start)</h2>
+      <p>A prefix goes before the base word. It usually changes the meaning.</p>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Prefix</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td>un-</td><td>not, the opposite</td><td>kind → <b>unkind</b></td></tr>
+          <tr><td>dis-</td><td>not, the opposite</td><td>appear → <b>disappear</b></td></tr>
+          <tr><td>im-</td><td>not (before p or m)</td><td>possible → <b>impossible</b></td></tr>
+          <tr><td>re-</td><td>again</td><td>write → <b>rewrite</b></td></tr>
+          <tr><td>en-</td><td>make</td><td>large → <b>enlarge</b></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Suffixes (at the end)</h2>
+      <p>A suffix goes after the base word. It usually changes the word type.</p>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Suffix</th><th>Makes a...</th><th>Example</th></tr>
+          <tr><td>-ness</td><td>noun</td><td>happy → <b>happiness</b></td></tr>
+          <tr><td>-er</td><td>noun (a person)</td><td>teach → <b>teacher</b></td></tr>
+          <tr><td>-ion</td><td>noun</td><td>decide → <b>decision</b></td></tr>
+          <tr><td>-ship</td><td>noun</td><td>friend → <b>friendship</b></td></tr>
+          <tr><td>-ful</td><td>adjective</td><td>care → <b>careful</b></td></tr>
+          <tr><td>-ly</td><td>adverb</td><td>quick → <b>quickly</b></td></tr>
+          <tr><td>-en</td><td>verb</td><td>short → <b>shorten</b></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Spelling tip</h2>
+      <p>When a word ends in <b>-y</b>, we often change the y to i before the suffix.</p>
+      <p>happy → happ<b>i</b>ness &nbsp;|&nbsp; easy → eas<b>i</b>ly &nbsp;|&nbsp; beauty → beaut<b>i</b>ful</p>
+      <div class="row">
+        <button type="button" class="btn" id="startBtn2">Start practice</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice" hidden>
+    <div class="status">
+      <span id="qCount">Question 1 of 16</span>
+      <span class="score" id="scoreText" aria-live="polite">Score: 0</span>
+      <button type="button" class="btn second" id="restartBtn">Restart</button>
+    </div>
+    <div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track">
+      <div class="fill" id="fill"></div>
+    </div>
+
+    <div class="card">
+      <div class="basebox">Base word: <b id="baseWord"></b></div>
+      <p class="small">Choose the correct word for the gap.</p>
+      <p class="sentence" id="sentence"></p>
+      <div class="options" id="options"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="row" id="nextRow" hidden>
+        <button type="button" class="btn" id="nextBtn">Next question</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" hidden>
+    <div class="card">
+      <h2>Your result</h2>
+      <div class="big" id="finalScore"></div>
+      <p id="finalMessage"></p>
+      <div class="row">
+        <button type="button" class="btn" id="againBtn">Try again</button>
+        <button type="button" class="btn second" data-view="learn">Go to Learn</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Score by word type</h2>
+      <div id="catBars"></div>
+    </div>
+    <div class="card" id="reviewCard">
+      <h2>Words to review</h2>
+      <ul class="review" id="reviewList"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>A small app to practise word formation in English.</footer>
+
+<script src="word-formation-app.js" defer></script>
+</body>
+</html>
+
